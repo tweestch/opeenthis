@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important Question 👀</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#ffd1e8,#ffeaf5);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    text-align:center;
+    width:350px;
+    position:relative;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:20px;
+    margin:10px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.primary{
+    background:#ff4d88;
+    color:white;
+}
+
+.secondary{
+    background:#eee;
+}
+
+.hidden{
+    display:none;
+}
+
+#noBtn{
+    position:absolute;
+}
+
+h2{
+    color:#ff4d88;
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation: float 4s linear forwards;
+}
+
+@keyframes float{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-400px);opacity:0;}
+}
+
+.typing{
+    border-right:2px solid #ff4d88;
+    display:inline-block;
+    white-space:nowrap;
+    overflow:hidden;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink{
+    0%{border-color:transparent;}
+    50%{border-color:#ff4d88;}
+    100%{border-color:transparent;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="screen1">
+    <h2>Hey you 👀</h2>
+    <p>I have something important to ask...</p>
+    <button class="primary" onclick="startCountdown()">Open 💌</button>
+</div>
+
+<div id="countdownScreen" class="hidden">
+    <h2 id="countdown">3</h2>
+</div>
+
+<div id="quizScreen" class="hidden">
+    <h2>Quick Question 😼</h2>
+    <p>Are you cute?</p>
+    <button class="primary" onclick="nextQuiz()">Yes obviously</button>
+    <button class="secondary" onclick="nextQuiz()">Very obviously</button>
+</div>
+
+<div id="mainQuestion" class="hidden">
+    <h2 id="typingText"></h2>
+    <button id="yesBtn" class="primary">Yes 🥺💗</button>
+    <button id="noBtn" class="secondary">No 😼</button>
+</div>
+
+<div id="finalScreen" class="hidden">
+    <h2>You just made me the happiest person alive 💞</h2>
+    <p>Officially mine now. No refunds 😌</p>
+</div>
+
+</div>
+
+<script>
+
+const screen1 = document.getElementById("screen1");
+const countdownScreen = document.getElementById("countdownScreen");
+const quizScreen = document.getElementById("quizScreen");
+const mainQuestion = document.getElementById("mainQuestion");
+const finalScreen = document.getElementById("finalScreen");
+const countdownEl = document.getElementById("countdown");
+const typingText = document.getElementById("typingText");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+function startCountdown(){
+    screen1.classList.add("hidden");
+    countdownScreen.classList.remove("hidden");
+
+    let count = 3;
+    const interval = setInterval(()=>{
+        count--;
+        countdownEl.textContent = count;
+        if(count === 0){
+            clearInterval(interval);
+            countdownScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+        }
+    },1000);
+}
+
+function nextQuiz(){
+    quizScreen.classList.add("hidden");
+    mainQuestion.classList.remove("hidden");
+    typeEffect("Would you be my everything? 💗");
+}
+
+function typeEffect(text){
+    let i = 0;
+    typingText.textContent = "";
+    const interval = setInterval(()=>{
+        typingText.textContent += text[i];
+        i++;
+        if(i >= text.length){
+            clearInterval(interval);
+        }
+    },50);
+}
+
+noBtn.addEventListener("mouseover", ()=>{
+    const x = Math.random() * 250;
+    const y = Math.random() * 200;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+yesBtn.addEventListener("click", ()=>{
+    mainQuestion.classList.add("hidden");
+    finalScreen.classList.remove("hidden");
+    createHearts();
+});
+
+function createHearts(){
+    for(let i=0;i<40;i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random()*window.innerWidth+"px";
+        heart.style.top = window.innerHeight+"px";
+        heart.style.animationDuration = (Math.random()*3+2)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    }
+}
+
+</script>
+
+</body>
+</html>
